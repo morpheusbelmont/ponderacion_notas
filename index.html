@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>App Notas Estudiantes</title>
+
+
+<style>
+
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+padding:20px;
+min-height:100vh;
+background:linear-gradient(135deg,#00416A,#00B4DB);
+
+}
+
+
+.contenedor{
+
+max-width:900px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 20px 40px #0007;
+
+}
+
+
+h1{
+
+text-align:center;
+color:#006699;
+
+}
+
+
+h2{
+
+color:#006699;
+
+}
+
+
+label{
+
+font-weight:bold;
+
+}
+
+
+input{
+
+width:100%;
+padding:12px;
+font-size:16px;
+margin:8px 0 15px;
+border-radius:10px;
+border:1px solid #aaa;
+
+}
+
+
+
+.bloqueTaller{
+
+background:#eef8ff;
+padding:15px;
+margin-bottom:15px;
+border-radius:15px;
+border-left:8px solid #00a6d6;
+
+}
+
+
+
+button{
+
+border:none;
+padding:12px 18px;
+margin:5px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+color:white;
+
+}
+
+
+.agregar{
+
+background:#009688;
+
+}
+
+
+.calcular{
+
+background:#1976d2;
+
+}
+
+
+.limpiar{
+
+background:#d32f2f;
+
+}
+
+
+.imprimir{
+
+background:#6a1b9a;
+
+}
+
+
+
+.resultado{
+
+margin-top:25px;
+padding:20px;
+background:#f4f4f4;
+border-radius:20px;
+
+}
+
+
+
+.numero{
+
+font-size:50px;
+font-weight:bold;
+text-align:center;
+
+}
+
+
+
+.barra{
+
+height:35px;
+width:100%;
+background:#ccc;
+border-radius:20px;
+overflow:hidden;
+
+}
+
+
+
+.progreso{
+
+height:100%;
+width:0%;
+text-align:center;
+line-height:35px;
+font-weight:bold;
+color:white;
+transition:1s;
+
+}
+
+
+
+.excelente{
+
+background:#27ae60;
+
+}
+
+
+.medio{
+
+background:#f39c12;
+
+}
+
+
+.bajo{
+
+background:#e74c3c;
+
+}
+
+
+
+.creditos{
+
+margin-top:30px;
+text-align:center;
+font-size:13px;
+color:#555;
+
+}
+
+
+
+
+@media print{
+
+button{
+
+display:none;
+
+}
+
+
+body{
+
+background:white;
+
+}
+
+
+.contenedor{
+
+box-shadow:none;
+
+}
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="contenedor">
+
+
+<h1>📚 Sistema Inteligente de Notas</h1>
+
+
+
+<label>Fecha:</label>
+
+<input type="date" id="fecha">
+
+
+
+<label>Nombre del estudiante:</label>
+
+<input 
+id="estudiante"
+placeholder="Digite el nombre del estudiante">
+
+
+
+<label>Asignatura:</label>
+
+<input 
+id="asignatura"
+placeholder="Digite la asignatura">
+
+
+
+
+
+<h2>📝 Talleres Evaluativos 60%</h2>
+
+
+<div id="talleres">
+
+
+<div class="bloqueTaller">
+
+
+<input 
+type="text"
+class="temaTaller"
+placeholder="Tema Taller 1">
+
+
+<input 
+class="notaTaller"
+type="number"
+step="0.1"
+min="0"
+max="5"
+placeholder="Nota Taller 1">
+
+
+</div>
+
+
+</div>
+
+
+
+
+<button 
+class="agregar"
+onclick="agregarTaller()">
+
+➕ Agregar Taller
+
+</button>
+
+
+
+
+
+<h2>📘 Parcial 40%</h2>
+
+
+
+<input 
+id="parcial"
+type="number"
+step="0.1"
+min="0"
+max="5"
+placeholder="Digite nota del parcial">
+
+
+
+
+
+<button 
+class="calcular"
+onclick="calcular()">
+
+📊 Calcular
+
+</button>
+
+
+
+<button
+class="limpiar"
+onclick="limpiar()">
+
+🗑 Limpiar
+
+</button>
+
+
+
+
+<button
+class="imprimir"
+onclick="window.print()">
+
+🖨 Imprimir Reporte
+
+</button>
+
+
+
+
+
+
+<div class="resultado">
+
+
+
+<h2>Resultado Académico</h2>
+
+
+
+<p>
+
+Promedio Talleres:
+
+<strong id="promedio">
+
+0.0
+
+</strong>
+
+</p>
+
+
+
+<p>
+
+Valor acumulado talleres (60%):
+
+<strong id="valorTaller">
+
+0.0
+
+</strong>
+
+</p>
+
+
+
+<p>
+
+Valor Parcial (40%):
+
+<strong id="valorParcial">
+
+0.0
+
+</strong>
+
+</p>
+
+
+
+
+
+<div 
+class="numero"
+id="definitiva">
+
+0.0
+
+</div>
+
+
+
+
+<div class="barra">
+
+
+<div
+id="barra"
+class="progreso">
+
+
+</div>
+
+
+</div>
+
+
+
+<h2 id="mensaje">
+
+</h2>
+
+
+
+</div>
+
+
+
+
+
+<div class="creditos">
+
+Desarrollado por:<br>
+
+<strong>
+Lic. Carlos Eduardo Sepúlveda Toro
+</strong>
+
+<br>
+
+Diseñador Gráfico y Desarrollador Multimedia
+
+<br>
+
+Especialista en Edumática
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+// FECHA ACTUAL AUTOMÁTICA
+
+
+let fecha = new Date();
+
+
+document.getElementById("fecha").value =
+
+fecha.toISOString().split("T")[0];
+
+
+
+
+
+
+
+// AGREGAR TALLERES
+
+
+let contador=1;
+
+
+
+function agregarTaller(){
+
+
+contador++;
+
+
+
+let bloque =
+document.createElement("div");
+
+
+
+bloque.className="bloqueTaller";
+
+
+
+bloque.innerHTML=`
+
+<input
+type="text"
+class="temaTaller"
+placeholder="Tema Taller ${contador}">
+
+
+<input
+type="number"
+class="notaTaller"
+step="0.1"
+min="0"
+max="5"
+placeholder="Nota Taller ${contador}">
+
+
+`;
+
+
+
+document
+.getElementById("talleres")
+.appendChild(bloque);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// CALCULAR NOTAS
+
+
+function calcular(){
+
+
+
+let notas =
+document.querySelectorAll(".notaTaller");
+
+
+
+let suma=0;
+
+let cantidad=0;
+
+
+
+
+notas.forEach(nota=>{
+
+
+let valor =
+parseFloat(nota.value);
+
+
+
+if(!isNaN(valor)){
+
+
+suma += valor;
+
+cantidad++;
+
+
+}
+
+
+
+});
+
+
+
+
+
+let promedio =
+
+cantidad>0 ? suma/cantidad : 0;
+
+
+
+
+
+let parcial =
+
+parseFloat(
+
+document.getElementById("parcial").value
+
+)||0;
+
+
+
+
+
+
+let talleres60 = promedio * 0.60;
+
+
+let parcial40 = parcial * 0.40;
+
+
+
+let definitiva =
+
+talleres60 + parcial40;
+
+
+
+
+
+
+
+
+document.getElementById("promedio")
+
+.innerHTML = promedio.toFixed(2);
+
+
+
+
+document.getElementById("valorTaller")
+
+.innerHTML = talleres60.toFixed(2);
+
+
+
+
+document.getElementById("valorParcial")
+
+.innerHTML = parcial40.toFixed(2);
+
+
+
+
+document.getElementById("definitiva")
+
+.innerHTML = definitiva.toFixed(2);
+
+
+
+
+
+
+
+let barra =
+
+document.getElementById("barra");
+
+
+
+barra.style.width =
+
+(definitiva/5*100)+"%";
+
+
+
+barra.innerHTML =
+
+Math.round(definitiva/5*100)+"%";
+
+
+
+
+barra.className="progreso";
+
+
+
+
+let mensaje =
+
+document.getElementById("mensaje");
+
+
+
+
+
+if(definitiva>=4){
+
+
+barra.classList.add("excelente");
+
+
+mensaje.innerHTML=
+
+"🟢 Excelente desempeño académico";
+
+
+}
+
+
+
+
+else if(definitiva>=3){
+
+
+
+barra.classList.add("medio");
+
+
+
+mensaje.innerHTML=
+
+"🟠 Desempeño aceptable";
+
+
+
+}
+
+
+
+
+else{
+
+
+barra.classList.add("bajo");
+
+
+mensaje.innerHTML=
+
+"🔴 Riesgo académico - requiere refuerzo";
+
+
+}
+
+
+
+
+}
+
+
+
+
+
+
+
+function limpiar(){
+
+
+location.reload();
+
+
+}
+
+
+
+
+</script>
+
+
+
+</body>
+
+
+  </html>
